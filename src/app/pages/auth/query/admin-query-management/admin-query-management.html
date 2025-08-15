@@ -1,0 +1,55 @@
+<div class="query-management-container">
+  <h1 class="mat-headline-4">Query Management</h1>
+  
+  <mat-tab-group [(selectedIndex)]="currentTab" class="tab-header">
+    <mat-tab label="Pending"></mat-tab>
+    <mat-tab label="Assigned"></mat-tab>
+    <mat-tab label="Resolved"></mat-tab>
+  </mat-tab-group>
+  
+  <div *ngIf="currentTab === 0">
+    <h2 class="mat-headline-5">Pending Queries</h2>
+    
+    <div *ngIf="isLoadingStaff" class="loading-indicator">
+      <mat-spinner diameter="30"></mat-spinner>
+      <span>Loading staff members...</span>
+    </div>
+    
+    <div *ngIf="staffLoadError" class="error-message">
+      <mat-icon>error_outline</mat-icon>
+      {{ staffLoadError }}
+    </div>
+    
+    <div *ngIf="pendingQueries.length === 0 && !isLoadingStaff" class="alert alert-info">
+      No pending queries at the moment.
+    </div>
+    
+    <div *ngFor="let query of pendingQueries" class="card mb-3">
+      <div class="card-header d-flex justify-content-between">
+        <h5>{{ query.subject }}</h5>
+        <span class="badge bg-warning">PENDING</span>
+      </div>
+      <div class="card-body">
+        <p>{{ query.message }}</p>
+        <small class="text-muted">From: {{ query.customerName }} on {{ query.createdAt | date:'medium' }}</small>
+        
+        <div class="mt-3">
+          <label class="form-label">Assign to staff:</label>
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Select staff member</mat-label>
+            <mat-select [(ngModel)]="query.selectedStaffId">
+              <mat-option *ngFor="let staff of staffMembers" [value]="staff.id">
+                {{ staff.name }} ({{ staff.email }})
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+          <button mat-raised-button color="primary" (click)="assignQuery(query.id, query.selectedStaffId)" class="mt-2">
+            Assign
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Similar updates for assigned and resolved tabs -->
+</div>

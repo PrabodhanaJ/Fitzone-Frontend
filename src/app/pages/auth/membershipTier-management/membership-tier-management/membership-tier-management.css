@@ -1,0 +1,52 @@
+/* membership-management.component.css */
+.management-container {
+  padding: 20px;
+}
+
+.header-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+.features-list {
+  padding-left: 20px;
+  margin: 0;
+}
+
+.features-list li {
+  margin-bottom: 5px;
+}
+
+.color-badge {
+  padding: 5px 10px;
+  border-radius: 4px;
+  color: white;
+  font-size: 12px;
+}
+
+.color-badge.primary {
+  background-color: #3f51b5;
+}
+
+.color-badge.accent {
+  background-color: #ff4081;
+}
+
+.color-badge.warn {
+  background-color: #f44336;
+}
+
+mat-icon {
+  vertical-align: middle;
+}
+
+.error-snackbar {
+  background-color: #f44336;
+  color: white;
+}

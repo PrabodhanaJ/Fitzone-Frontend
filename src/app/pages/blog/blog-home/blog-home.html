@@ -1,0 +1,21 @@
+<!-- blog-home.html -->
+<div class="blog-home-container" @fadeIn>
+  <div class="header-section">
+    <h1 class="mat-display-2">FitZone Blog</h1>
+    <p class="mat-subheading-2">Discover the latest in fitness, nutrition, and success stories</p>
+  </div>
+
+  <div class="categories-grid">
+    <mat-card 
+      *ngFor="let category of categories" 
+      class="category-card"
+      (click)="navigateToCategory(category)"
+      @fadeIn
+    >
+      <img mat-card-image [src]="categoryImages[category]" [alt]="category + ' category image'">
+      <mat-card-content>
+        <h2>{{ category.replace('_', ' ') | titlecase }}</h2>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

@@ -1,0 +1,53 @@
+.query-card {
+  margin-bottom: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.status-badge {
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  margin-left: 8px;
+}
+
+.status-in-progress {
+  background-color: #cce5ff;
+  color: #004085;
+}
+
+.status-resolved {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.no-queries-message {
+  text-align: center;
+  padding: 20px;
+  color: #666;
+}
+
+.no-queries-message mat-icon {
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+.response-section {
+  background-color: #f5f5f5;
+  border-radius: 4px;
+  padding: 12px;
+  margin-top: 16px;
+}
+
+.response-form {
+  margin-top: 16px;
+}
+
+.w-100 {
+  width: 100%;
+}
+
+.text-muted {
+  color: #666;
+}

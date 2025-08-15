@@ -1,0 +1,81 @@
+<div class="registration-container">
+  <h2>Create Your Account</h2>
+  
+  <form [formGroup]="registrationForm" (ngSubmit)="onSubmit()" class="registration-form">
+    <div *ngIf="errorMessage" class="alert alert-danger">
+      {{ errorMessage }}
+    </div>
+
+    <div class="form-group">
+      <label for="firstName">First Name</label>
+      <input type="text" id="firstName" formControlName="firstName" class="form-control">
+      <div *ngIf="registrationForm.get('firstName')?.touched && registrationForm.get('firstName')?.errors" class="error-message">
+        <div *ngIf="registrationForm.get('firstName')?.errors?.['required']">First name is required</div>
+        <div *ngIf="registrationForm.get('firstName')?.errors?.['minlength']">Minimum 2 characters required</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="lastName">Last Name</label>
+      <input type="text" id="lastName" formControlName="lastName" class="form-control">
+      <div *ngIf="registrationForm.get('lastName')?.touched && registrationForm.get('lastName')?.errors" class="error-message">
+        <div *ngIf="registrationForm.get('lastName')?.errors?.['required']">Last name is required</div>
+        <div *ngIf="registrationForm.get('lastName')?.errors?.['minlength']">Minimum 2 characters required</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input type="email" id="email" formControlName="email" class="form-control">
+      <div *ngIf="registrationForm.get('email')?.touched && registrationForm.get('email')?.errors" class="error-message">
+        <div *ngIf="registrationForm.get('email')?.errors?.['required']">Email is required</div>
+        <div *ngIf="registrationForm.get('email')?.errors?.['email']">Please enter a valid email</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input type="password" id="password" formControlName="password" class="form-control">
+      <div *ngIf="registrationForm.get('password')?.touched && registrationForm.get('password')?.errors" class="error-message">
+        <div *ngIf="registrationForm.get('password')?.errors?.['required']">Password is required</div>
+        <div *ngIf="registrationForm.get('password')?.errors?.['minlength']">Minimum 6 characters required</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="confirmPassword">Confirm Password</label>
+      <input type="password" id="confirmPassword" formControlName="confirmPassword" class="form-control">
+      <div *ngIf="registrationForm.get('confirmPassword')?.touched && registrationForm.errors?.['mismatch']" class="error-message">
+        Passwords do not match
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="phoneNumber">Phone Number</label>
+      <input type="tel" id="phoneNumber" formControlName="phoneNumber" class="form-control">
+      <div *ngIf="registrationForm.get('phoneNumber')?.touched && registrationForm.get('phoneNumber')?.errors" class="error-message">
+        <div *ngIf="registrationForm.get('phoneNumber')?.errors?.['required']">Phone number is required</div>
+        <div *ngIf="registrationForm.get('phoneNumber')?.errors?.['pattern']">Please enter a valid phone number</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="dateOfBirth">Date of Birth</label>
+      <input type="date" id="dateOfBirth" formControlName="dateOfBirth" class="form-control"
+             [min]="minDate | date:'yyyy-MM-dd'"
+             [max]="maxDate | date:'yyyy-MM-dd'">
+      <div *ngIf="registrationForm.get('dateOfBirth')?.touched && registrationForm.get('dateOfBirth')?.errors" class="error-message">
+        Date of birth is required
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary" [disabled]="isLoading">
+      <span *ngIf="!isLoading">Register</span>
+      <span *ngIf="isLoading">Processing...</span>
+    </button>
+
+    <div class="login-link">
+      Already have an account? <a routerLink="/login">Log in</a>
+    </div>
+  </form>
+</div>

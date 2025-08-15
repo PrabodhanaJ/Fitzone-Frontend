@@ -1,0 +1,57 @@
+<div class="trainer-container">
+  <h1 class="page-title">Meet Our Trainers</h1>
+
+  @if (isLoading) {
+    <div class="loading-message">
+      Loading trainers...
+    </div>
+  }
+
+  @if (error) {
+    <div class="error-message">
+      {{ error }}
+    </div>
+  }
+
+  @if (!isLoading && !error && currentTrainer) {
+    <div class="trainer-card-container" [@slideAnimation]="animationState">
+      <mat-card class="trainer-card">
+        <div class="trainer-image-container">
+          <img [src]="currentTrainer.imageUrl" [alt]="currentTrainer.name + ' photo'" class="trainer-image">
+        </div>
+
+        <mat-card-content>
+          <h2 class="trainer-name">{{ currentTrainer.name }}</h2>
+
+          <div class="expertise-container">
+            <mat-chip-listbox aria-label="Expertise">
+              @for (skill of currentTrainer.expertise; track skill) {
+                <mat-chip-option color="primary" selected>
+                  {{ skill }}
+                </mat-chip-option>
+              }
+            </mat-chip-listbox>
+          </div>
+
+          <p class="trainer-description">{{ currentTrainer.description }}</p>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  }
+
+  @if (!isLoading && !error && trainers.length > 0) {
+    <div class="navigation-buttons">
+      <button mat-raised-button color="primary" (click)="prevTrainer()">
+        <mat-icon>arrow_back</mat-icon> Previous
+      </button>
+
+      <span class="trainer-counter">{{ currentIndex + 1 }} / {{ trainers.length }}</span>
+
+      <button mat-raised-button color="primary" (click)="nextTrainer()">
+        Next <mat-icon>arrow_forward</mat-icon>
+      </button>
+    </div>
+  }
+</div>
+
+<!-- [style.background-image]="'url(http://localhost:8080/uploads/' + service.imageUrl + ')'" -->

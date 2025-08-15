@@ -1,0 +1,79 @@
+<div class="management-container">
+    <div class="header-actions">
+        <h1>Membership Tier Management</h1>
+        <button mat-raised-button color="primary" (click)="addMembershipTier()">
+            <mat-icon>add</mat-icon> Add New Tier
+        </button>
+    </div>
+
+    <div class="table-container">
+        <table mat-table [dataSource]="(membershipTiers$ | async) || []" class="mat-elevation-z8">
+            <!-- Your column definitions remain the same -->
+            <ng-container matColumnDef="name">
+                <th mat-header-cell *matHeaderCellDef>Name</th>
+                <td mat-cell *matCellDef="let tier">{{ tier.name }}</td>
+            </ng-container>
+
+            <!-- Subtitle Column -->
+            <ng-container matColumnDef="subtitle">
+                <th mat-header-cell *matHeaderCellDef>Subtitle</th>
+                <td mat-cell *matCellDef="let tier">{{ tier.subtitle }}</td>
+            </ng-container>
+
+            <!-- Price Column -->
+            <ng-container matColumnDef="price">
+                <th mat-header-cell *matHeaderCellDef>Price</th>
+                <td mat-cell *matCellDef="let tier">${{ tier.price }}/month</td>
+            </ng-container>
+
+            <!-- Featured Column -->
+            <ng-container matColumnDef="featured">
+                <th mat-header-cell *matHeaderCellDef>Featured</th>
+                <td mat-cell *matCellDef="let tier">
+                    <mat-slide-toggle [checked]="tier.featured" (change)="toggleFeatured(tier)" color="primary">
+                        {{ tier.featured ? 'Yes' : 'No' }}
+                    </mat-slide-toggle>
+                </td>
+            </ng-container>
+
+            <!-- Button Color Column -->
+            <ng-container matColumnDef="buttonColor">
+                <th mat-header-cell *matHeaderCellDef>Button Color</th>
+                <td mat-cell *matCellDef="let tier">
+                    <span class="color-badge" [class.primary]="tier.buttonColor === 'primary'"
+                        [class.accent]="tier.buttonColor === 'accent'" [class.warn]="tier.buttonColor === 'warn'">
+                        {{ tier.buttonColor }}
+                    </span>
+                </td>
+            </ng-container>
+
+            <!-- Features Column -->
+            <ng-container matColumnDef="features">
+                <th mat-header-cell *matHeaderCellDef>Features</th>
+                <td mat-cell *matCellDef="let tier">
+                    <ul class="features-list">
+                        @for (feature of tier.features; track feature) {
+                        <li>{{ feature }}</li>
+                        }
+                    </ul>
+                </td>
+            </ng-container>
+
+            <!-- Actions Column -->
+            <ng-container matColumnDef="actions">
+                <th mat-header-cell *matHeaderCellDef>Actions</th>
+                <td mat-cell *matCellDef="let tier">
+                    <button mat-icon-button color="primary" (click)="editMembershipTier(tier.id)">
+                        <mat-icon>edit</mat-icon>
+                    </button>
+                    <button mat-icon-button color="warn" (click)="deleteMembershipTier(tier.id)">
+                        <mat-icon>delete</mat-icon>
+                    </button>
+                </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+    </div>
+</div>

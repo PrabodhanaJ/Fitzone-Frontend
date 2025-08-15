@@ -1,0 +1,44 @@
+.profile-card {
+  max-width: 800px;
+  margin: 2rem auto;
+}
+
+.profile-avatar {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-avatar mat-icon {
+  font-size: 56px;
+  width: 56px;
+  height: 56px;
+}
+
+.loading-spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem;
+  text-align: center;
+}
+
+.error-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem;
+  text-align: center;
+  color: #f44336;
+}
+
+mat-list-item mat-icon {
+  margin-right: 1rem;
+  color: rgba(0, 0, 0, 0.54);
+}

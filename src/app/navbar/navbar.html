@@ -1,0 +1,94 @@
+<mat-toolbar class="mat-elevation-z4">
+  <a routerLink="/" class="logo">FITZONE</a>
+
+  <span class="spacer"></span>
+
+  <div class="nav-links">
+    <a routerLink="/" routerLinkActive="active" class="nav-link">HOME</a>
+
+    <div class="dropdown" [class.active]="isServicesOpen">
+      <a class="nav-link" (click)="toggleServices()">
+        CLASSES <mat-icon>keyboard_arrow_down</mat-icon>
+      </a>
+      <div class="dropdown-menu" [@fadeInOut] *ngIf="isServicesOpen" (@fadeInOut.done)="onAnimationDone($event)">
+        <a routerLink="/services/strength-training" class="dropdown-item">
+          <mat-icon>fitness_center</mat-icon>
+          Strength Training
+        </a>
+        <a routerLink="/services/cardio" class="dropdown-item">
+          <mat-icon>directions_run</mat-icon>
+          Cardio
+        </a>
+        <a routerLink="/services/yoga" class="dropdown-item">
+          <mat-icon>self_improvement</mat-icon>
+          Yoga
+        </a>
+        <a routerLink="/services/personal-training" class="dropdown-item">
+          <mat-icon>person</mat-icon>
+          Personal Training
+        </a>
+      </div>
+    </div>
+
+    <a routerLink="/membership" routerLinkActive="active" class="nav-link">MEMBERSHIP</a>
+    <a routerLink="/trainers" routerLinkActive="active" class="nav-link">OUR TRAINERS</a>
+    <a routerLink="/blog" routerLinkActive="active" class="nav-link">BLOG</a>
+    <a routerLink="/contact-us" routerLinkActive="active" class="nav-link">CONTACT</a>
+
+    @if (isAdminOrStaff()) {
+      <div class="dropdown" [class.active]="isDashboardOpen">
+        <a class="nav-link" (click)="toggleDashboard()">
+          DASHBOARD <mat-icon>keyboard_arrow_down</mat-icon>
+        </a>
+        <div class="dropdown-menu" [@fadeInOut] *ngIf="isDashboardOpen" (@fadeInOut.done)="onAnimationDone($event)">
+          @if (isAdmin()) {
+            <a routerLink="/auth/staff-management" class="dropdown-item">
+              <mat-icon>manage_accounts</mat-icon>
+              Staff Management
+            </a>
+            <a routerLink="/auth/promotion-management" class="dropdown-item">
+              <mat-icon>local_offer</mat-icon>
+              Promotion Management
+            </a>
+          }
+          <a routerLink="/auth/list-services" class="dropdown-item">
+            <mat-icon>fitness_center</mat-icon>
+            Service Management
+          </a>
+          <a routerLink="/auth/list-membership" class="dropdown-item">
+            <mat-icon>card_membership</mat-icon>
+            Membership Management
+          </a>
+          <a routerLink="/auth/list-trainers" class="dropdown-item">
+            <mat-icon>people</mat-icon>
+            Trainers Management
+          </a>
+          <a routerLink="/auth/list-blog" class="dropdown-item">
+            <mat-icon>article</mat-icon>
+            Blog Management
+          </a>
+          @if (isAdmin()) {
+            <a routerLink="/auth/query" class="dropdown-item">
+              <mat-icon>help</mat-icon>
+              Query
+            </a>
+          }
+          @if (isStaff()) {
+            <a routerLink="/auth/staff-query" class="dropdown-item">
+              <mat-icon>help</mat-icon>
+              Query
+            </a>
+          }
+          <a routerLink="/auth/list-questions" class="dropdown-item">
+            <mat-icon>message</mat-icon>
+            Guest Messages
+          </a>
+        </div>
+      </div>
+    }
+  </div>
+
+  <a class="account-btn" (click)="onAccountClick()">
+    MY ACCOUNT
+  </a>
+</mat-toolbar>

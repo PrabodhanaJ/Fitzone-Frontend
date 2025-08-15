@@ -1,0 +1,57 @@
+<div class="container mt-4">
+  <h2 class="mat-headline-5">My Assigned Queries</h2>
+  
+  @if (isLoading) {
+    <mat-spinner diameter="50" class="mx-auto"></mat-spinner>
+  }
+  @else if (queries.length === 0) {
+    <mat-card class="no-queries-message">
+      <mat-card-content>
+        <mat-icon>info</mat-icon>
+        You don't have any assigned queries at the moment.
+      </mat-card-content>
+    </mat-card>
+  }
+  
+  @for (query of queries; track query.id) {
+    <mat-card class="query-card">
+      <mat-card-header>
+        <mat-card-title>{{ query.subject }}</mat-card-title>
+        <span class="status-badge" [ngClass]="{
+          'status-in-progress': query.status === 'IN_PROGRESS',
+          'status-resolved': query.status === 'RESOLVED'
+        }">
+          {{ query.status }}
+        </span>
+      </mat-card-header>
+      
+      <mat-card-content>
+        <p>{{ query.message }}</p>
+        <small class="text-muted">From: {{ query.customerName }} on {{ query.createdAt | date:'medium' }}</small>
+        
+        @if (query.response) {
+          <div class="response-section">
+            <h3 class="mat-subtitle-1">Your Response:</h3>
+            <p>{{ query.response }}</p>
+            <small class="text-muted">Responded on: {{ query.respondedAt | date:'medium' }}</small>
+          </div>
+        }
+        
+        @if (!query.response) {
+          <div class="response-form">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Your response</mat-label>
+              <textarea matInput [(ngModel)]="query.newResponse" 
+                placeholder="Enter your response..." required></textarea>
+            </mat-form-field>
+            <button mat-raised-button color="primary" 
+              (click)="submitResponse(query.id, query.newResponse)"
+              [disabled]="!query.newResponse">
+              Submit Response
+            </button>
+          </div>
+        }
+      </mat-card-content>
+    </mat-card>
+  }
+</div>

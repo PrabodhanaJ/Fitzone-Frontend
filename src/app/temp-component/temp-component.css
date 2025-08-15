@@ -1,0 +1,194 @@
+/* featured-section.component.css */
+@import url('https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600&display=swap');
+
+.featured-section {
+  position: relative;
+  width: 100%;
+  height: 80vh;
+  min-height: 600px;
+  overflow: hidden;
+  font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: white;
+}
+
+.featured-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.featured-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: -1;
+}
+
+.featured-background::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to right, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 100%);
+}
+
+.featured-content {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 8%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.featured-content .show-logo {
+  height: 60px;
+  margin-bottom: 30px;
+  object-fit: contain;
+}
+
+.featured-content .show-info {
+  max-width: 500px;
+}
+
+.featured-content .show-info .show-title {
+  font-size: 3.5rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  line-height: 1.1;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.featured-content .show-info .show-description {
+  font-size: 1.4rem;
+  font-weight: 300;
+  margin-bottom: 2rem;
+  line-height: 1.4;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.featured-content .action-buttons {
+  display: flex;
+  gap: 15px;
+}
+
+.featured-content .action-buttons button {
+  padding: 12px 25px;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+}
+
+.featured-content .action-buttons button:hover {
+  transform: scale(1.05);
+}
+
+.featured-content .action-buttons .play-button {
+  background-color: #fff;
+  color: #000;
+}
+
+.featured-content .action-buttons .play-button:hover {
+  background-color: rgba(255,255,255,0.9);
+}
+
+.featured-content .action-buttons .more-info-button {
+  background-color: rgba(109, 109, 110, 0.7);
+  color: #fff;
+}
+
+.featured-content .action-buttons .more-info-button:hover {
+  background-color: rgba(109, 109, 110, 0.9);
+}
+
+.navigation-controls {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 20px;
+  transform: translateY(-50%);
+}
+
+.navigation-controls .nav-button {
+  background: rgba(0,0,0,0.3);
+  color: white;
+  border: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.navigation-controls .nav-button:hover {
+  background: rgba(0,0,0,0.6);
+  transform: scale(1.1);
+}
+
+.pagination-dots {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+}
+
+.pagination-dots button {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background-color: rgba(255,255,255,0.5);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 0;
+}
+
+.pagination-dots button.active {
+  background-color: white;
+  transform: scale(1.2);
+}
+
+.pagination-dots button:hover:not(.active) {
+  background-color: rgba(255,255,255,0.8);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .featured-section {
+    height: 70vh;
+    min-height: 500px;
+  }
+  
+  .featured-content .show-info .show-title {
+    font-size: 2.5rem !important;
+  }
+  
+  .featured-content .show-info .show-description {
+    font-size: 1.1rem !important;
+  }
+  
+  .featured-content .action-buttons button {
+    padding: 10px 20px !important;
+    font-size: 1rem !important;
+  }
+}

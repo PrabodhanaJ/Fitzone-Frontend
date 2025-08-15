@@ -1,0 +1,67 @@
+<!-- trainers-add.component.html -->
+<div class="form-container">
+  <h1>{{ isEditMode ? 'Edit Trainer' : 'Add New Trainer' }}</h1>
+  
+  <form [formGroup]="trainerForm" (ngSubmit)="onSubmit()">
+    <!-- Trainer Name Field -->
+    <mat-form-field appearance="outline">
+      <mat-label>Trainer Name</mat-label>
+      <input matInput formControlName="name" required>
+      <mat-error *ngIf="trainerForm.get('name')?.hasError('required')">
+        Name is required
+      </mat-error>
+    </mat-form-field>
+
+    <!-- File Upload Section -->
+    <div class="file-upload-section">
+      <label class="file-upload-label">
+        <input 
+          type="file" 
+          (change)="onFileChange($event)" 
+          accept="image/*"
+          #fileInput
+          style="display: none;"
+        >
+        <button mat-raised-button color="primary" type="button" (click)="fileInput.click()">
+          <mat-icon>upload</mat-icon> Upload Image
+        </button>
+        <span *ngIf="trainerForm.get('imageFile')?.value">
+          {{ trainerForm.get('imageFile')?.value.name }}
+        </span>
+      </label>
+      
+      <div class="image-preview" *ngIf="imagePreview">
+        <img [src]="imagePreview" alt="Trainer Preview">
+      </div>
+    </div>
+
+    <!-- Expertise Field -->
+    <mat-form-field appearance="outline">
+      <mat-label>Expertise (comma separated)</mat-label>
+      <input matInput formControlName="expertise" required>
+      <mat-hint>e.g., Yoga, CrossFit, Nutrition</mat-hint>
+      <mat-error *ngIf="trainerForm.get('expertise')?.hasError('required')">
+        Expertise is required
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Description Field -->
+    <mat-form-field appearance="outline">
+      <mat-label>Description</mat-label>
+      <textarea matInput formControlName="description" required rows="4"></textarea>
+      <mat-error *ngIf="trainerForm.get('description')?.hasError('required')">
+        Description is required
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Form Actions -->
+    <div class="form-actions">
+      <button mat-raised-button color="warn" type="button" (click)="onCancel()">
+        Cancel
+      </button>
+      <button mat-raised-button color="primary" type="submit" [disabled]="trainerForm.invalid">
+        {{ isEditMode ? 'Update' : 'Create' }}
+      </button>
+    </div>
+  </form>
+</div>

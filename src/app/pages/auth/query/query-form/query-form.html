@@ -1,0 +1,24 @@
+<div class="query-form-container">
+  <mat-card class="form-card">
+    <mat-card-header class="form-header">
+      <mat-card-title>Submit a New Query</mat-card-title>
+    </mat-card-header>
+    <mat-card-content class="form-content">
+      <form (ngSubmit)="onSubmit()">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Subject</mat-label>
+          <input matInput type="text" id="subject" [(ngModel)]="query.subject" name="subject" required>
+        </mat-form-field>
+        
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Message</mat-label>
+          <textarea matInput id="message" rows="5" [(ngModel)]="query.message" name="message" required></textarea>
+        </mat-form-field>
+        
+        <button mat-raised-button color="primary" type="submit" class="submit-btn">
+          Submit Query
+        </button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

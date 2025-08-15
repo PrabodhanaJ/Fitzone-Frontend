@@ -1,0 +1,48 @@
+<div class="service-showcase">
+  <div class="header">
+    <h1>{{ category ? (category | titlecase) : 'All Services' }}</h1>
+  </div>
+
+  <div class="content-area">
+    <mat-spinner *ngIf="isLoading" diameter="50"></mat-spinner>
+
+    <div *ngIf="!isLoading" class="showcase-container">
+      <div class="service-slide" 
+           *ngFor="let service of services; let i = index"
+           [class.active]="i === currentIndex"
+           [style.background-image]="'url(http://localhost:8080/uploads/' + service.imageUrl + ')'">
+        
+        <div class="slide-content">
+          <div class="text-container">
+            <div class="text-content">
+              <h2>{{ service.name }}</h2>
+              <div class="description">
+                <p *ngFor="let para of getDescriptionParagraphs(service.description)">{{ para }}</p>
+              </div>
+              <button mat-raised-button color="primary" class="action-button">
+                Learn More
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button mat-icon-button class="nav-arrow prev" (click)="previous()" [disabled]="isLoading">
+        <mat-icon>chevron_left</mat-icon>
+      </button>
+      <button mat-icon-button class="nav-arrow next" (click)="next()" [disabled]="isLoading">
+        <mat-icon>chevron_right</mat-icon>
+      </button>
+    </div>
+
+    <div *ngIf="!isLoading && services.length > 0" class="slide-indicators">
+      <span *ngFor="let item of services; let i = index" 
+            [class.active]="i === currentIndex"
+            (click)="goToSlide(i)"></span>
+    </div>
+
+    <div *ngIf="!isLoading && services.length === 0" class="no-services">
+      <p>No services found in this category.</p>
+    </div>
+  </div>
+</div>

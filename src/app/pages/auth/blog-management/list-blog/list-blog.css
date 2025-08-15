@@ -1,0 +1,19 @@
+/* list-blog.css */
+.container {
+  padding: 20px;
+}
+
+.filter-container {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  align-items: center;
+}
+
+.add-button {
+  margin-left: 20px;
+}
+
+table {
+  width: 100%;
+}

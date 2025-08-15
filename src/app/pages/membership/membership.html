@@ -1,0 +1,91 @@
+<!-- membership.component.html -->
+<div class="membership-container">
+  <!-- Hero section -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <h1>FITZONE MEMBERSHIPS</h1>
+      <p class="subtitle">Choose the plan that fits your fitness journey</p>
+    </div>
+  </section>
+
+  <!-- Loading state with new control flow -->
+  @if (isLoading) {
+    <div class="loading-spinner">
+      <mat-spinner diameter="50"></mat-spinner>
+      <p>Loading membership options...</p>
+    </div>
+  }
+
+  <!-- Error state with new control flow -->
+  @if (error && !isLoading) {
+    <div class="error-message">
+      <mat-icon>error_outline</mat-icon>
+      <p>{{ error }}</p>
+      <button mat-raised-button color="primary" (click)="loadMembershipTiers()">
+        Retry
+      </button>
+    </div>
+  }
+
+  <!-- Membership options with new control flow -->
+  @if (!isLoading && !error) {
+    <section class="membership-options">
+      <h2 class="section-title">MEMBERSHIP OPTIONS</h2>
+      
+      <div class="tiers-container">
+        @for (tier of membershipTiers; track tier.id) {
+          <mat-card class="membership-tier" [class.featured]="tier.featured">
+            @if (tier.featured) {
+              <div class="featured-badge">MOST POPULAR</div>
+            }
+            <mat-card-header>
+              <mat-card-title>{{ tier.name }}</mat-card-title>
+              <mat-card-subtitle>{{ tier.subtitle }}</mat-card-subtitle>
+            </mat-card-header>
+            <mat-card-content>
+              <div class="price">${{ tier.price }}<span class="month">/month</span></div>
+              <ul class="benefits">
+                @for (feature of tier.features; track feature) {
+                  <li>{{ feature }}</li>
+                }
+              </ul>
+            </mat-card-content>
+            <mat-card-actions>
+              <button mat-raised-button [color]="tier.buttonColor" class="join-button">
+                JOIN NOW
+              </button>
+            </mat-card-actions>
+          </mat-card>
+        }
+      </div>
+    </section>
+  }
+
+  <!-- FAQ section remains the same -->
+  <section class="faq-section">
+    <h2 class="section-title">FREQUENTLY ASKED QUESTIONS</h2>
+    
+    <mat-accordion>
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>What's included in each membership?</mat-panel-title>
+        </mat-expansion-panel-header>
+        <p>Each membership includes access to our state-of-the-art facilities during open hours. Higher tiers include additional benefits like personal training and nutrition consultations.</p>
+      </mat-expansion-panel>
+
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>Can I upgrade or downgrade my membership?</mat-panel-title>
+        </mat-expansion-panel-header>
+        <p>Yes, you can change your membership tier at any time. Changes will take effect at the start of your next billing cycle.</p>
+      </mat-expansion-panel>
+
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>Is there a contract or commitment?</mat-panel-title>
+        </mat-expansion-panel-header>
+        <p>We offer both month-to-month and annual commitment options. Annual commitments come with a 10% discount.</p>
+      </mat-expansion-panel>
+    </mat-accordion>
+  </section>
+</div>

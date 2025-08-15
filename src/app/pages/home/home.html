@@ -1,0 +1,168 @@
+<!-- home-hero.component.html -->
+<div class="hero-container">
+  <div class="hero-banner" @fadeIn>
+    <div class="hero-content">
+      <h1 @slideInFromRight>PUSH YOUR LIMITS <span>AT FITZONE</span></h1>
+      <p @slideInFromRight>Premium fitness center with world-class facilities</p>
+      <div class="hero-buttons" @slideInFromBottom>
+        <button mat-raised-button color="primary">JOIN NOW</button>
+        <button mat-stroked-button color="primary">VIEW CLASSES</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="classes-section">
+    <h2>POPULAR CLASSES</h2>
+    <div class="classes-grid">
+      @for (classItem of classes; track classItem.name) {
+        <div class="class-card" @fadeIn>
+          <div class="class-image" [style.background-image]="'url(' + classItem.image + ')'"></div>
+          <div class="class-info">
+            <h3>{{classItem.name}}</h3>
+            <p>{{classItem.time}}</p>
+            <button mat-button color="accent">BOOK NOW</button>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+
+
+
+<!-- featured-section.component.html -->
+<div class="featured-section">
+  <div class="featured-container" [@fadeSlide]>
+    <div class="featured-background" [style.background-image]="'url(' + shows[currentIndex].image + ')'"></div>
+    
+    <div class="featured-content">
+      <img [src]="shows[currentIndex].logo" alt="Apple TV+" class="show-logo">
+      
+      <div class="show-info">
+        <h2 class="show-title">{{ shows[currentIndex].title }}</h2>
+        <p class="show-description">{{ shows[currentIndex].description }}</p>
+        
+        <div class="action-buttons">
+          <button class="play-button">▶ Play</button>
+          <button class="more-info-button">ⓘ More Info</button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="navigation-controls">
+      <button class="nav-button prev" (click)="prev()">‹</button>
+      <button class="nav-button next" (click)="next()">›</button>
+    </div>
+    
+    <div class="pagination-dots">
+      <button 
+        *ngFor="let show of shows; let i = index" 
+        [class.active]="i === currentIndex"
+        (click)="goTo(i)"
+      ></button>
+    </div>
+  </div>
+</div>
+
+
+
+
+<!-- About Section -->
+<div class="about-section" @fadeIn>
+  <div class="about-content">
+    <h2>ABOUT FITZONE</h2>
+    <p class="about-intro">
+      We're not just a gym - we're a fitness revolution. FitZone combines cutting-edge 
+      facilities with an unbeatable atmosphere to create London's most exciting 
+      workout experience.
+    </p>
+    
+    <div class="about-features">
+      @for (feature of aboutFeatures; track feature.title) {
+        <div class="feature-card" @slideInFromBottom>
+          <mat-icon>{{feature.icon}}</mat-icon>
+          <h3>{{feature.title}}</h3>
+          <p>{{feature.description}}</p>
+        </div>
+      }
+    </div>
+  </div>
+  
+  <div class="about-image-grid">
+    @for (image of aboutImages; track image.alt) {
+      <div class="image-container" [style.background-image]="'url(' + image.path + ')'" @fadeIn>
+        <div class="image-overlay"></div>
+      </div>
+    }
+  </div>
+</div>
+
+
+  <div class="testimonial-section" @fadeIn>
+    <div class="testimonial-content">
+      <mat-icon>format_quote</mat-icon>
+      <p class="testimonial-text">{{testimonials[currentTestimonialIndex].quote}}</p>
+      <p class="testimonial-author">- {{testimonials[currentTestimonialIndex].author}}</p>
+    </div>
+  </div>
+
+  <div class="membership-section">
+    <h2>MEMBERSHIP PLANS</h2>
+    <div class="membership-cards">
+      <div class="membership-card" @slideInFromRight>
+        <h3>BASIC</h3>
+        <p class="price">$29<span>/month</span></p>
+        <ul>
+          <li>Access to gym facilities</li>
+          <li>1 free class per week</li>
+          <li>Locker access</li>
+        </ul>
+        <button mat-raised-button color="primary">GET STARTED</button>
+      </div>
+      <div class="membership-card featured" @slideInFromBottom>
+        <div class="featured-badge">POPULAR</div>
+        <h3>PREMIUM</h3>
+        <p class="price">$59<span>/month</span></p>
+        <ul>
+          <li>Unlimited class access</li>
+          <li>Personal trainer discount</li>
+          <li>Sauna & steam room</li>
+          <li>24/7 access</li>
+        </ul>
+        <button mat-raised-button color="accent">GET STARTED</button>
+      </div>
+      <div class="membership-card" @slideInFromRight>
+        <h3>VIP</h3>
+        <p class="price">$99<span>/month</span></p>
+        <ul>
+          <li>All Premium benefits</li>
+          <li>2 personal training sessions</li>
+          <li>Towel service</li>
+          <li>Nutrition consultation</li>
+        </ul>
+        <button mat-raised-button color="primary">GET STARTED</button>
+      </div>
+    </div>
+  </div>
+
+<!-- GALLERY SECTION -->
+
+<div class="gallery-section" @fadeIn>
+  <h2>OUR FACILITIES</h2>
+  <div class="gallery-container">
+    <button mat-icon-button class="nav-button prev" (click)="prevImage()">
+      <mat-icon>chevron_left</mat-icon>
+    </button>
+    
+    <div class="gallery-slide" @slideAnimation>
+      <img [src]="galleryImages[currentImageIndex].path" [alt]="galleryImages[currentImageIndex].alt">
+      <div class="image-counter">{{currentImageIndex + 1}} / {{galleryImages.length}}</div>
+    </div>
+    
+    <button mat-icon-button class="nav-button next" (click)="nextImage()">
+      <mat-icon>chevron_right</mat-icon>
+    </button>
+  </div>
+</div>
+
+
+</div>
